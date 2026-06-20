@@ -13,9 +13,23 @@ practice to *correct them* instead of silently scrolling past mistakes.
 
 ## Status
 
-🏗️ **Design phase.** This repository currently contains the architecture and
-roadmap only — see [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
-[`docs/ROADMAP.md`](docs/ROADMAP.md). No application code yet.
+🏗️ **Early implementation — M0.** The Cargo workspace is scaffolded and the
+keyboard can talk to us: `midi-dojo list` enumerates MIDI input ports and
+`midi-dojo monitor` prints live, timestamped note events. The gating engine and
+the scrolling lesson view come next — see [`docs/ROADMAP.md`](docs/ROADMAP.md)
+for the milestone plan and [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the
+design.
+
+### Quickstart
+
+```sh
+# Linux needs ALSA headers (macOS needs nothing extra):
+#   Debian/Ubuntu: sudo apt-get install libasound2-dev
+#   Fedora:        sudo dnf install alsa-lib-devel
+
+cargo run -- list               # which MIDI inputs can we see?
+cargo run -- monitor --port 0   # print live note-on/off from port 0 (Ctrl-C to stop)
+```
 
 ## How it works (the short version)
 

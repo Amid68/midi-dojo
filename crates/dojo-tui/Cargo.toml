@@ -1,0 +1,19 @@
+[package]
+name = "dojo-tui"
+description = "Terminal front-end and the midi-dojo binary."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "midi-dojo"
+path = "src/main.rs"
+
+[dependencies]
+dojo-core = { workspace = true }
+dojo-midi = { workspace = true }
+crossbeam-channel = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
