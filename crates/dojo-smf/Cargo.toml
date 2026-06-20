@@ -1,0 +1,12 @@
+[package]
+name = "dojo-smf"
+description = "Standard MIDI File parsing for midi-dojo (compiles .mid into the lesson model)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+# midly (and a dojo-core dependency for the Lesson model) arrive in M1, when the
+# parser is implemented.
+[dependencies]
