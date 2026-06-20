@@ -1,0 +1,36 @@
+# --- Rust ---------------------------------------------------------------
+/target/
+**/*.rs.bk
+# NOTE: midi-dojo is an application (binary), so Cargo.lock SHOULD be
+# committed once it exists. It is intentionally NOT ignored here.
+
+# --- OS / editor --------------------------------------------------------
+.DS_Store
+*.swp
+*~
+.idea/
+.vscode/
+
+# --- Secrets / environment ---------------------------------------------
+.env
+.env.*
+*.log
+
+# --- Audio assets we must NOT redistribute ------------------------------
+# SoundFonts are often large and/or non-redistributable. Provide a
+# download script instead of committing these.
+*.sf2
+*.sf3
+
+# --- Lesson MIDI: avoid committing copyrighted material -----------------
+# All .mid/.midi are ignored by default. Explicitly allowlist sample
+# lessons that are public-domain or clearly licensed for redistribution.
+*.mid
+*.midi
+!assets/lessons/**/*.mid
+!assets/lessons/**/*.midi
+
+# --- Local user data (private to each player) ---------------------------
+# Practice progress, stats, and any captured recordings of the player.
+/data/
+*.recording.mid
